@@ -1,0 +1,14 @@
+interface:
+  display_name: Project Orchestrator
+  short_description: Команда агентов Codex с управляемым делегированием
+  default_prompt: 'Используй $project-orchestrator для выполнения задачи проекта:
+    выбери нужных агентов, распредели независимую работу и проверь результат.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
