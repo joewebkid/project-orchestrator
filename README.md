@@ -1,9 +1,15 @@
-# project-orchestrator
+**English** | [Русский](README.ru.md)
 
-Координация задач Codex с распределением ролей и проверкой результатов. Шаблоны ролей и инструкция по настройке находятся в assets и references.
+# Project Orchestrator
 
-## Установка
+Split a Codex task into independent assignments, set a shared limit on active subagents and verify their results. See the [role templates](assets/codex-agents/) and [local setup guide](references/local-setup.md).
 
-Скопируйте папку репозитория в `~/.codex/skills/project-orchestrator`, сохранив структуру файлов. В новой сессии Codex вызовите `$project-orchestrator` и опишите задачу.
+## Installation
 
-[Инструкции навыка](SKILL.md)
+Copy the repository contents into `~/.codex/skills/project-orchestrator/`, keeping the directory structure intact. Start a new Codex session.
+
+## Example
+
+> `$project-orchestrator` Have one agent review the patch and another check test coverage. Summarize their findings without editing files.
+
+[Skill instructions (in Russian)](SKILL.md)
