@@ -2,14 +2,33 @@
 
 # Project Orchestrator
 
-Split a Codex task into independent assignments, set a shared limit on active subagents and verify their results. See the [role templates](assets/codex-agents/) and [local setup guide](references/local-setup.md).
+Split a Codex task into independent assignments, share a limit across subagents and verify the combined result. Small tasks stay with the main agent.
 
 ## Installation
 
-Copy the repository contents into `~/.codex/skills/project-orchestrator/`, keeping the directory structure intact. Start a new Codex session.
+With Git and Node.js (including npx) available, choose one scope. Check for an existing manual installation first to avoid duplicate skills.
+
+**Current project** — run from the project root. Installs under `.agents/skills/project-orchestrator/`.
+
+```sh
+npx skills add joewebkid/project-orchestrator -a codex
+```
+
+**All projects for your user account** — installs under `~/.agents/skills/project-orchestrator/`.
+
+```sh
+npx skills add joewebkid/project-orchestrator -a codex -g
+```
+
+Alternatively, copy the repository contents into the corresponding folder. Start a new Codex session and check that the skill appears. The [Skills CLI](https://github.com/vercel-labs/skills) copies the six role templates with the skill. Register any custom roles you want separately using the [setup guide](references/local-setup.md). Delegation requires runtime support.
 
 ## Example
 
 > `$project-orchestrator` Have one agent review the patch and another check test coverage. Summarize their findings without editing files.
 
-[Skill instructions (in Russian)](SKILL.md)
+## Documentation
+
+- [Local setup and role registration](references/local-setup.md)
+- [Delegation protocol and slot allocation](references/delegation.md)
+- [Optional AGENTS.md fragment](assets/AGENTS.fragment.md)
+- [Skill instructions](SKILL.md)

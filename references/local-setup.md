@@ -1,39 +1,43 @@
-# Настройка в локальном Codex
+**English** | [Русский](local-setup.ru.md) · [Project Orchestrator](../README.md)
 
-Читайте только по запросу пользователя установить или настроить команду в локальном Codex. Это процедура установки шаблонов, а не шаг каждой рабочей задачи. Путь skill определяйте по реально загруженному SKILL.md, включая случаи переименования каталога при установке.
+# Local Codex setup
 
-## Проверьте окружение
+Use this guide when asked to configure the team. For the skill alone, follow the [installation instructions](../README.md#installation). Resolve the skill directory from the loaded SKILL.md, including installations that renamed the folder.
 
-1. Установите, где выполняется задача. При наличии локального клиента проверьте `codex --version`, применимые AGENTS.md, существующие имена ролей и только относящиеся к задаче настройки. Не выводите токены и полное содержимое конфигурации с учётными данными.
-2. Если доступа к компьютеру пользователя нет, сообщите, что созданы переносимые материалы, а локальная конфигурация ещё не применена. Не представляйте настройку текущего удалённого окружения настройкой его компьютера.
-3. Проверьте поддерживаемый текущим клиентом формат custom agents и ключи конфигурации. Не устанавливайте конфиг, который клиент не распознаёт. Не меняйте настройки доверия, разрешений, авторизации, провайдеров и подключений ради работоспособности skill.
+## Inspect the environment
 
-## Выберите область установки
+1. Determine where execution takes place. Check `codex --version` if available, applicable AGENTS.md files, existing role names and relevant settings. Avoid exposing credentials or entire configuration files.
+2. If you cannot access the user's computer, explain that the portable files are ready but local settings remain unapplied. Changes to a remote environment affect only that environment.
+3. Check which custom agent format and configuration keys the installed client supports. Skip unsupported settings. Preserve trust, permissions, authentication, providers and connections.
 
-Текущие документированные каталоги локального Codex:
+## Choose a scope
 
-| Что | Для пользователя | Для одного проекта |
+| Component | User | Project |
 |---|---|---|
 | Skill | `~/.agents/skills/project-orchestrator/` | `.agents/skills/project-orchestrator/` |
 | Custom agents | `~/.codex/agents/` | `.codex/agents/` |
-| Конфигурация | `~/.codex/config.toml` | `.codex/config.toml` |
-| Инструкции | `~/.codex/AGENTS.md` | `AGENTS.md` в корне проекта |
+| Configuration | `~/.codex/config.toml` | `.codex/config.toml` |
+| Instructions | `~/.codex/AGENTS.md` | Project root `AGENTS.md` |
 
-Знак `~` означает домашнюю папку пользователя; при заданном CODEX_HOME путь конфигурации и пользовательских агентов определяйте по нему и установленному клиенту. Не изменяйте HOME или CODEX_HOME. Сначала проверяйте существующую установку по имени skill и его обнаружение, не создавайте вторую копию.
+Here `~` means the home directory. If CODEX_HOME is set, resolve user configuration and role paths according to that setting and the installed client. Leave HOME and CODEX_HOME unchanged. Check whether Codex already discovers the skill by name before adding a copy.
 
-Для запроса «настрой во всех моих проектах» выбирайте пользовательские роли и настройки. Для запроса про один проект ограничьте изменения этим проектом. Перед изменением существующих файлов прочитайте их, сохраните резервную копию или используйте существующее версионирование. Объединяйте только относящиеся к запросу поля. При несовместимом назначении существующей роли уточните выбор, не перезаписывайте её.
+Use user scope for all projects and project scope for a single project. Read existing files first. Back them up or use version control. Merge only requested fields. Ask before replacing an existing role with a conflicting purpose.
 
-## Добавьте роли
+## Register optional roles
 
-Используйте отдельные шаблоны из `../assets/codex-agents/`: `project-researcher.toml`, `project-analyst.toml`, `project-specialist.toml`, `project-worker.toml`, `project-browser-operator.toml`, `project-reviewer.toml`.
+The [six role templates](../assets/codex-agents/) cover research, analysis, domain work, implementation, browser operations and review. For example, to register the reviewer for a single project:
 
-Каталог `agents/openai.yaml` внутри skill — его UI-метаданные; это не регистрация этих custom agents. Скопируйте нужные TOML в выбранный каталог custom agents, если клиент поддерживает этот формат. Повторная установка должна пропускать идентичные файлы и не дублировать роли. Имена с префиксом `project-` не подменяют встроенные `worker` и `explorer`.
+1. Open `.agents/skills/project-orchestrator/assets/codex-agents/project-reviewer.toml`.
+2. If the client supports this format, copy it into `.codex/agents/project-reviewer.toml` under the project root. Create the directory if needed. Skip identical files and resolve conflicts before writing.
+3. Repeat only for roles you need. Check that the client discovers each role.
 
-В шаблонах отсутствуют `model` и `model_reasoning_effort`: управляющий выбирает их при запуске. Если пользователь хочет фиксированную модель роли, добавьте поля с учётом их приоритета. Шаблоны с read-only песочницей предназначены для чтения исходников и возврата результата родителю. Временные файлы проверок и аналитические артефакты при необходимости поручайте исполнителю с подходящим разрешением. При использовании клиентом новой схемы permission profiles не смешивайте её с несовместимыми sandbox-настройками.
+The skill's `agents/openai.yaml` describes its interface. Role registration is separate. The `project-` prefix keeps these names distinct from built-in roles such as `worker` and `explorer`.
 
-## Настройте бюджет
+The templates omit `model` and `model_reasoning_effort` so the launcher can choose. Pin them only on request, accounting for precedence. Read-only roles inspect sources and report back. Assign temporary writes and analysis artifacts to an authorized executor. Avoid mixing incompatible sandbox and permission profile settings.
 
-Совместимый пример находится в `../assets/codex-config.example.toml`:
+## Set a budget
+
+Check the [configuration example](../assets/codex-config.example.toml) against the installed version before using it. The following settings are version-dependent.
 
 ```toml
 [agents]
@@ -43,27 +47,27 @@ default_subagent_model = "gpt-5.6-terra"
 default_subagent_reasoning_effort = "medium"
 ```
 
-Дополняйте существующую таблицу `[agents]`, не создавайте вторую. Сохраняйте явный пользовательский выбор, а при наличии старого `max_threads` не оставляйте конфликтующие значения. Этот параметр ограничивает открытые потоки, исключая основной; бюджет всего дерева и два уровня дополнительно определены в skill как правила поведения. Поддержку вложенных запусков подтвердите отдельно. Не выдумывайте ключ глубины, отсутствующий в установленной версии.
+Merge supported fields into the existing `[agents]` table. Preserve explicit user choices and avoid conflicting legacy `max_threads` values. The intent is to limit open child threads, excluding the main session. The [delegation protocol](delegation.md) sets additional rules for the entire tree and two levels of descendants. Verify nested launch support separately. Use only depth settings supported by the client.
 
-Сохраняйте модель основной сессии. Если пользователь просит подобрать начальную, предложите Sol medium; High — для сложного планирования, Astra — для задач, которым нужна её дополнительная способность. Доступность моделей подтвердите в клиенте. Не устанавливайте недоступный идентификатор и не сообщайте о выполненном переключении без подтверждения.
+Keep the main session model. If asked for a starting point, consider Sol at medium effort, high for complex planning or Astra for tasks needing its capabilities, subject to availability. Verify the model in the client before choosing it or claiming a switch.
 
-## Свяжите с инструкциями проекта
+## Connect project instructions
 
-Если пользователь просит применять схему автоматически, добавьте короткий блок в существующий AGENTS.md выбранной области. Основа находится в `../assets/AGENTS.fragment.md`. Не заменяйте им весь документ, не придумывайте структуру `src/`, CMS, тесты или KPI.
+For automatic use on request, merge only the team coordination section of the [AGENTS.md fragment](../assets/AGENTS.fragment.md) into the selected instructions. Skip the navigation links. Preserve existing content and avoid assumptions about project layout, CMS, tests or KPIs.
 
-Контекст конкретного клиента или продукта храните только в его проекте. Общие роли переносимы, данные проектов не смешиваются. Для работы достаточно явного `$project-orchestrator`; обязательная вставка во все проекты не нужна.
+Keep product and client context inside the corresponding project. Roles are reusable across projects. Explicit invocation with `$project-orchestrator` works without adding the fragment everywhere.
 
-## Подключите выполнение отдельно
+## Connect tools separately
 
-Роль оператора не устанавливает расширение, MCP, браузер и авторизацию. Проверяйте доступные инструменты перед поручением: открыть нужную страницу, прочитать текущее состояние, подтвердить доступный аккаунт. В CLI/IDE нельзя полагаться на встроенный Browser приложения. Если подключения нет, подготовьте доступные материалы и укажите недостающую интеграцию. Не запрашивайте пароли в тексте skill.
+A browser role alone provides no extension, MCP server, browser or login. Verify that the operator can open the target page, inspect its state and confirm the account. CLI and IDE environments may lack the app's built-in browser. If a connection is missing, prepare what you can and identify the missing integration. Keep passwords out of skill text.
 
-Для повторяемых операций используйте уже доступные официальные инструменты/API, когда они подходят; для взаимодействия с интерфейсом — подключённый браузер. Read-only shell sandbox не ограничивает сам по себе запись через внешние инструменты: учитывайте их отдельные разрешения и права аккаунта.
+Prefer suitable authorized official tools and APIs for repeatable operations. Use a connected browser for UI work. A read-only shell sandbox does not enforce external account or tool permissions.
 
-## Проверьте результат установки
+## Verify the installation
 
-- Проверьте YAML skill, TOML ролей и итоговой конфигурации доступным валидатором/парсером; не считайте синтаксическую проверку проверкой поведения.
-- Подтвердите, что клиент обнаруживает skill и роли. Если обнаружение не подтверждено, сообщите об этом явно.
-- Проведите короткую локальную задачу с двумя независимыми исполнителями; затем маленькую задачу, для которой делегирование не требуется. Не используйте живые рекламные кампании или публикации как проверку установки.
-- Укажите, что установлено, где, что проверено и какое подключение ещё требуется. Не утверждайте экономию без измерений.
+- Parse the skill YAML, role TOML and merged configuration. Verify behavior separately.
+- Check whether the client discovers the skill and roles. Disclose any gaps.
+- Try a small local task with two independent agents, then one that needs no delegation. Keep live campaigns and publishing out of installation tests.
+- Report installation paths, completed checks and missing connections. Measure savings before claiming them.
 
-Документированные форматы, проверенные 11.09.2026: [Skills](https://learn.chatgpt.com/docs/build-skills), [Custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Configuration](https://learn.chatgpt.com/docs/config-file/config-reference), [Browser](https://learn.chatgpt.com/docs/browser).
+Reference links from the original setup notes (September 11, 2026): [Skills](https://learn.chatgpt.com/docs/build-skills), [Custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Configuration](https://learn.chatgpt.com/docs/config-file/config-reference), [Browser](https://learn.chatgpt.com/docs/browser).

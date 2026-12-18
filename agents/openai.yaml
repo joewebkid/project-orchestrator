@@ -1,8 +1,7 @@
 interface:
   display_name: Project Orchestrator
-  short_description: Команда агентов Codex с управляемым делегированием
-  default_prompt: 'Используй $project-orchestrator для выполнения задачи проекта:
-    выбери нужных агентов, распредели независимую работу и проверь результат.'
+  short_description: Coordinate Codex agents within a shared delegation budget
+  default_prompt: 'Use $project-orchestrator to choose agents, assign independent work and verify the result.'
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

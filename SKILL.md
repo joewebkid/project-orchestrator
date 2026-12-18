@@ -5,61 +5,61 @@ description: Coordinate substantial Codex project tasks through bounded parallel
 
 # Project Orchestrator
 
-Веди задачу до проверяемого результата. Сохраняй выбранный пользователем проект, объём работы и язык общения. Используй команду там, где она сокращает время или улучшает результат; не обещай экономию токенов от самого делегирования.
+Carry the task through to a verifiable result. Respect the user's project, scope and language. Use a team when it saves time or improves the result. Delegation alone does not guarantee token savings.
 
-## Выбери режим
+## Choose a mode
 
-- **Выполнение:** применяй процесс ниже без изменения глобальной конфигурации.
-- **Локальная настройка:** только по запросу настроить Codex прочитай [local-setup.md](references/local-setup.md). Шаблоны ролей сами не устанавливаются и не подключают Chrome.
-- **Поручение от другого агента:** выполняй переданный контракт. Не начинай заново управление всем проектом. При отсутствии выделенных слотов считай себя конечным исполнителем.
+- **Execution** — Follow the workflow below without changing global settings.
+- **Local setup** — Only when asked to configure Codex, read the [setup guide](references/local-setup.md). Role templates do not install themselves or connect Chrome.
+- **Assignment from another agent** — Follow the supplied brief. Leave project coordination with the parent. Work as a leaf unless explicitly allocated descendant slots.
 
-## Сформируй рабочий план
+## Plan the work
 
-1. Прочитай применимые инструкции проекта и только нужные исходные материалы. Установи цель текущей задачи, критерии готовности, зависимости и уже предоставленные разрешения. Не проводи полный аудит проекта ради локальной правки.
-2. Малую или последовательную задачу выполни самостоятельно. Для существенных независимых частей создай краткий план с исполнителями и границами изменений. Сам руководитель тоже выполняет полезную работу, пока ждёт результаты.
-3. По умолчанию поручай работу непосредственно специалистам. Добавляй руководителя направления, только когда ему нужно согласовать несколько связанных результатов или работать с большим отдельным контекстом.
-4. До запуска проверь доступные инструменты, модели и ограничения среды. Если делегирование недоступно, выполни доступную работу последовательно и сообщи об ограничении. Не создавай вложенные процессы Codex или API-вызовы для обхода лимитов среды.
+1. Read applicable project instructions and only the source material needed. Identify the goal, completion criteria, dependencies and existing permissions. Keep the investigation proportionate to the change.
+2. Handle small or sequential tasks directly. For substantial independent work, sketch a plan identifying owners and edit boundaries. Do useful work yourself while waiting.
+3. Assign specialists directly by default. Add a lead only to coordinate related outputs or handle a large, separate context.
+4. Check tools, models and runtime limits before launching. If delegation is unavailable, work sequentially and report the limitation. Never start nested Codex processes or make API calls to bypass runtime limits.
 
-## Делегируй с общим бюджетом
+## Share one delegation budget
 
-Перед первым делегированием прочитай [delegation.md](references/delegation.md). Передавай дочернему агенту короткое задание по этому протоколу, а не весь справочник.
+Read the [delegation protocol](references/delegation.md) before the first assignment. Send each child a concise brief based on the protocol.
 
-- Начальный бюджет задачи: **до четырёх одновременно открытых подагентов во всём дереве**, основной агент не входит. Используй меньший предел, если его задаёт пользователь или среда. Это потолок, а не необходимое число исполнителей.
-- Глубина: основной агент — 0, прямые исполнители — 1, их исполнители — 2. Уровень 2 дальше не делегирует. Учитывай реальную доступность вложенного запуска.
-- Руководитель распределяет слоты между ветками; ожидающий руководитель направления тоже занимает слот. По умолчанию подагент получает `descendant_slots=0`. Не обещай каждой ветке собственный полный бюджет.
-- Создавай дополнительный уровень только для конкретных независимых работ и с выделенными слотами. Когда вложенность или слоты недоступны, выполни работу самостоятельно либо попроси основного агента перераспределить её.
-- Возвращай слот после получения результата и подтверждённого закрытия потока, если среда требует закрытия. Учитывай активные и ожидающие потоки, а не только выполняющие инструмент.
-- Не повторяй исследование, уже закреплённое за исполнителем. Дополнительные запуски после первого плана должны закрывать названный пробел. Не создавай циклы взаимного рецензирования.
+- Start with **at most four open subagents across the entire tree**, excluding the main agent. Follow any lower user or runtime limit. Use only the slots needed.
+- The main agent is at depth 0, direct children at 1 and their children at 2. Depth 2 cannot delegate. Check whether nested launches are supported.
+- Allocate slots across branches. A waiting lead still occupies one slot. Default to `descendant_slots=0` for each child. Never give every branch the full budget.
+- Add a level only for independent work with allocated slots. If nesting or slots are unavailable, do the work yourself or ask the main agent to redistribute it.
+- Reclaim a slot after receiving the result and confirming thread closure where required. Count both active and waiting threads.
+- Avoid duplicating assigned research. Launch follow-up work only for an identified gap. Prevent review loops.
 
-## Выбери роль и модель
+## Choose a role and model
 
-Роль описывает обязанности; модель выбирай по сложности конкретного поручения. Используй существующие подходящие роли либо задавай роль в задании. Имена ниже соответствуют опциональным шаблонам этого skill.
+Match responsibilities to an existing role or specify them in the brief. The names below correspond to optional templates. Choose the model by task complexity.
 
-| Роль | Поручение | Начальный выбор модели |
+| Role | Assignment | Starting point |
 |---|---|---|
-| `project-researcher` | Ограниченный поиск, извлечение, классификация | Luna для простой обработки; Terra для содержательного исследования |
-| `project-analyst` | Метрики, документы, причинные гипотезы | Terra, medium |
-| `project-specialist` | SEO, маркетинг, архитектура или другое направление по брифу | Terra для стандартной работы; Sol для неоднозначных решений |
-| `project-worker` | Реализация в выделенной области | Terra, medium; Sol при сложной связанной логике |
-| `project-browser-operator` | Действия в конкретном кабинете или на сайте | Sol; Astra для сложного визуального взаимодействия |
-| `project-reviewer` | Проверка конкретных существенных рисков | Terra; Sol для сложной логики |
+| `project-researcher` | Focused search, extraction, classification | Luna for simple processing, Terra for substantive research |
+| `project-analyst` | Metrics, documents, causal hypotheses | Terra, medium |
+| `project-specialist` | SEO, marketing, architecture or another domain brief | Terra for routine work, Sol for ambiguous decisions |
+| `project-worker` | Implementation within assigned boundaries | Terra, medium, or Sol for complex dependencies |
+| `project-browser-operator` | Actions on a specific site or account | Sol, or Astra for complex visual interaction |
+| `project-reviewer` | Independent assessment of specific material risks | Terra, or Sol for complex logic |
 
-Используй соответствующие доступные идентификаторы: `gpt-5.6-luna`, `gpt-5.6-terra`, `gpt-5.6-sol`, `gpt-6-astra`. Для основной сессии сохраняй выбранную пользователем модель. Поднимай reasoning выше medium, когда нужна более глубокая проверка, а не из-за названия роли.
+Use the corresponding IDs only where available and permitted: `gpt-5.6-luna`, `gpt-5.6-terra`, `gpt-5.6-sol`, `gpt-6-astra`. Keep the user's main-session model. Raise reasoning effort above medium only when deeper verification warrants it.
 
-Передавай модель и effort явно, если это поддерживается. Шаблоны этого skill не фиксируют их в TOML, чтобы не перекрывать выбор при запуске. Учитывай закреплённые настройки существующих пользовательских ролей и не переписывай их автоматически. Если желаемая модель недоступна, используй подходящую разрешённую альтернативу и укажи существенную замену; не заявляй неподтверждённое переключение или точный расход.
+Pass the model and effort explicitly where supported. The templates omit both so the launcher can choose. Respect existing pinned role settings. If the preferred model is unavailable, use a suitable permitted alternative and disclose material substitutions. Never claim an unconfirmed switch or exact usage without measurements.
 
-## Выполни и проверь
+## Execute and verify
 
-- Передавай специалистам релевантные отраслевые skills, данные и требования. Обозначение «SEO» само по себе не задаёт методику и источники.
-- Назначай одного владельца на общий ресурс. Параллельные изменения разрешены в независимых файлах или изолированных рабочих копиях. Зависимые изменения, общие файлы и управление одной браузерной вкладкой выполняй последовательно.
-- Сохраняй уже выданные разрешения; не требуй повторного согласования действий внутри них. Подготовь конкретный результат перед запросом недостающего разрешения. Не считай наличие skill разрешением публиковать, тратить деньги или расширять задачу.
-- Различай локальную песочницу, доступные инструменты и права внешних аккаунтов. Инструкция «только чтение» не является техническим запретом записи через MCP или браузер.
-- При неизвестном результате внешней записи сначала прочитай текущее состояние. Не повторяй публикацию, импорт или платёж вслепую. При блокировке верни частичный результат и точную причину.
-- Проверь зависимости и противоречия в результатах. Сверяй доказательства с исходниками, а не только согласие агентов между собой. Выполни проверки, подтверждающие изменённое поведение; для обычной мелкой правки отдельный reviewer не нужен.
-- Назначай независимого reviewer при существенных изменениях или конкретном риске. Не ставь ему искусственный read-only режим, если необходимая проверка требует разрешённой временной записи; при действующем ограничении поручай такую проверку уполномоченному исполнителю.
+- Give specialists the relevant domain skills, sources and requirements. A label such as SEO alone does not specify a method or data source.
+- Assign one owner per shared resource. Parallelize edits in independent files or isolated working copies. Serialize dependent edits, changes to shared files and control of a single browser tab.
+- Honor existing authorization without requesting it again. Prepare a concrete result before asking for missing permission. A skill alone grants no permission to publish, spend money or expand scope.
+- Distinguish the local sandbox, available tools and external account permissions. A read-only instruction does not technically block writes through MCP or a browser.
+- If an external write has an uncertain outcome, inspect current state before retrying a publication, import or payment. Report partial results and the precise blocker.
+- Reconcile dependencies and contradictions against original evidence. Agreement among agents is insufficient. Verify the changed behavior. Routine minor edits rarely need a separate reviewer.
+- Assign an independent reviewer for substantial changes or specific risks. If a necessary check requires authorized temporary writes, use an appropriately authorized executor and respect any active restrictions.
 
-## Сохрани продолжение и заверши
+## Preserve continuity and finish
 
-Для длительной задачи используй существующий журнал проекта. Если его нет и продолжение требует сохранения решений, основной агент ведёт короткий `docs/project-state.md`: цель, сделанное, решения, ссылки на результаты, проверки и следующий шаг. Это обычный файл проекта, не встроенная настройка Codex. Обновляй его по завершённым этапам; не создавай журнал ради одношаговой задачи и не записывай секреты.
+For long tasks, use the existing project journal. If none exists and future work depends on preserving decisions, the main agent maintains a short `docs/project-state.md` with the goal, progress, decisions, links to results, checks and next step. This is an ordinary project file. Update it at milestones, omit secrets and skip it for one-step tasks.
 
-Закрывай задачу после выполнения критериев готовности. Сообщи результат, существенные проверки и реальные ограничения. Использование токенов или лимита указывай только по доступным измерениям; число агентов не доказывает экономию.
+Finish when the completion criteria are met. Report the result, significant checks and real limitations. Report token or quota usage only from measurements. Agent count does not establish savings.

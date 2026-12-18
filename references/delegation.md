@@ -1,47 +1,49 @@
-# Протокол поручения
+**English** | [Русский](delegation.ru.md) · [Project Orchestrator](../README.md)
 
-Читайте при подготовке первого делегирования; используйте как короткую форму, а не как обязательный большой JSON. Основной агент владеет планом, бюджетом и итоговым состоянием проекта. Подагент отвечает за своё поручение.
+# Delegation protocol
 
-## Что передать
+Read this before delegating for the first time. Use it as a short brief. JSON is optional. The main agent owns the plan, budget and final project state. Each child owns its assignment.
 
-| Поле | Содержание |
+## What to send
+
+| Field | Contents |
 |---|---|
-| `task_id`, `parent_id` | Короткие идентификаторы для связи результатов |
-| `role`, `goal` | Специализация и конкретный результат |
-| `project_root` | Абсолютная рабочая папка; не полагаться на наследование cwd |
-| `inputs` | Нужные файлы, ссылки, период данных, принятые решения |
-| `dependencies` | Что уже готово, чего нужно дождаться |
-| `allowed_changes` | Конкретные пути/ресурсы и предоставленные разрешения |
-| `done` | Проверяемый критерий готовности |
-| `model`, `effort` | Выбранная доступная модель и reasoning |
-| `depth`, `descendant_slots` | Текущая глубина и выделенное число слотов для потомков |
-| `output` | Форма результата; путь артефакта, если разрешена запись |
+| `task_id`, `parent_id` | Short IDs linking related results |
+| `role`, `goal` | Specialty and concrete deliverable |
+| `project_root` | Absolute working directory, even if the child might inherit it |
+| `inputs` | Required files, links, data period and prior decisions |
+| `dependencies` | Available inputs and pending work |
+| `allowed_changes` | Specific paths, resources and permissions |
+| `done` | Verifiable completion criterion |
+| `model`, `effort` | Available model and reasoning effort |
+| `depth`, `descendant_slots` | Current depth and slots allocated to descendants |
+| `output` | Return format and artifact path if writing is authorized |
 
-Для простого поручения объедините поля в несколько предложений. Не передавайте ненужную историю разговора или данные других проектов. При чистом контексте включите применимые ограничения и точные ссылки на исходники; не теряйте требования пользователя ради краткости.
+Combine fields into a few sentences for a simple task. Omit irrelevant conversation history and data from other projects. For a fresh context, include applicable restrictions and exact source references. Preserve user requirements when shortening the brief.
 
-## Что вернуть
+## What to return
 
-- Статус: `done`, `partial` или `blocked`.
-- Результат и ссылки на доказательства: файлы, строки/символы, URL, период и источник данных.
-- Что фактически изменено и проверено; команды проверки и краткий исход, когда полезно.
-- Нерешённые вопросы и следующий необходимый шаг.
+- Status of `done`, `partial` or `blocked`.
+- Result and evidence, including files, lines or symbols, URLs, dates and data sources.
+- Actual changes and checks, with commands and brief outcomes where useful.
+- Open issues and the next required step.
 
-Возвращайте компактное резюме, ориентир 200–400 слов, если задача допускает. Полную таблицу, код или текст результата храните в назначенном артефакте. При отсутствии права записи верните результат родителю. Не обрезайте важные оговорки и не заменяйте доказательства уверенным тоном.
+Aim for 200–400 words when appropriate. Keep full tables, code or text in the assigned artifact. If writing is prohibited, return the result to the parent. Retain material caveats and supporting evidence.
 
-## Управление слотами
+## Slot management
 
-Бюджет четыре означает четыре открытых дочерних потока во всём дереве задачи. Пример: специалист занимает один слот и получает два для потомков; ещё один слот остаётся другому прямому исполнителю. Не запускайте четырёх руководителей, каждый из которых ждёт места для помощников.
+A budget of four allows four open child threads across the entire task. A specialist occupying one slot can receive two for descendants, leaving one for another direct child. Avoid launching four leads who all need additional slots.
 
-Передайте вложенным исполнителям глубину 2 и ноль слотов для потомков. Отчитайтесь родителю о созданных и закрытых потоках. Запрашивайте у родителя расширение выделения вместо самостоятельного увеличения бюджета. Когда платформенная вложенность недоступна, родитель может выдать эквивалентные прямые поручения.
+Assign depth 2 and zero descendant slots to grandchildren. Report opened and closed threads to the parent. Request more slots from the parent before expanding. If nesting is unavailable, the parent can make equivalent direct assignments.
 
-Выполните доступную часть сами, сократите план или освободите завершённые потоки вместо ожидания заблокированных веток. Зависимости выстраивайте без циклов.
+When a branch is blocked, do available work yourself, narrow the plan or release completed threads. Keep dependencies acyclic.
 
-## Границы изменения
+## Edit boundaries
 
-Каждая задача получает собственные выходные файлы или явно выделенную область. Общие конфиги, lock-файлы и итоговый журнал имеют одного владельца. Для Git worktree заранее определите, кто интегрирует изменения и проверяет их вместе. Не выдавайте разным агентам одну активную вкладку браузера; отдельные вкладки не гарантируют независимость операций над одним объектом сервиса.
+Give each task its own files or an explicit edit area. Assign one owner for shared configuration, lockfiles and the final journal. For Git worktrees, agree in advance who integrates and tests the combined changes. Give each active browser tab a single operator. Separate tabs can still affect the same service object.
 
-## Ошибка и повтор
+## Failure and retry
 
-Сообщите точную причину, достигнутое состояние и сохранённые результаты. Повтор оправдан изменением входных данных, устранением причины сбоя или выбором подходящего разрешённого инструмента. Не создавайте новых агентов с тем же поручением без изменения подхода.
+Report the cause, current state and preserved outputs. Retry when inputs change, the cause is resolved or a suitable authorized tool becomes available. Avoid spawning a replacement agent with an identical approach.
 
-Если внешняя запись могла завершиться, сначала проверьте объект и его идентификатор. После отказа доступа не меняйте разрешения, аккаунт или инструмент для обхода отказа. Родитель продолжает независимые доступные части и сообщает реальный блокер.
+If an external write may have succeeded, check the object and its ID first. Never switch permissions, accounts or tools to bypass denied access. The parent continues independent work and reports the actual blocker.

@@ -1,3 +1,5 @@
-## Управление командой
+**English** | [Русский](AGENTS.fragment.ru.md) · [Project Orchestrator](../README.md)
 
-Для существенных независимых направлений используй `$project-orchestrator` и делегируй конкретные подзадачи доступным агентам. Простой запрос выполняй самостоятельно. Руководитель ведёт общий бюджет делегирования, передаёт минимальный достаточный контекст и проверяет результат. Допускай второй уровень только с выделенными слотами и при поддержке среды. Сохраняй существующие разрешения пользователя и применимые инструкции проекта. Особенности продукта, источники и критерии готовности бери из текущего проекта.
+## Team coordination
+
+For substantial independent workstreams, use `$project-orchestrator` and delegate specific tasks to available agents. Handle simple requests directly. The lead manages a shared delegation budget, passes only the context required and verifies the result. Allow a second level only with allocated slots and runtime support. Respect existing user permissions and applicable project instructions. Take product details, sources and completion criteria from the current project.
