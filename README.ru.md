@@ -4,6 +4,17 @@
 
 Оркестратор разделяет задачу Codex на независимые части, распределяет общий лимит между подагентами и проверяет итоговый результат. Простые задачи основной агент выполняет сам.
 
+## Единый установщик
+
+[Выберите один способ установки](https://github.com/joewebkid/codex-skills/blob/main/README.ru.md). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install project-orchestrator --ru
+npx github:joewebkid/codex-skills setup project-orchestrator --ru
+```
+
+Координация агентов. Для установки шести ролей выполните `setup project-orchestrator`.
+
 ## Установка
 
 Понадобятся Git и Node.js с npx. Выберите один вариант. Если вы уже устанавливали навык вручную, сначала проверьте, видит ли его Codex, чтобы не создавать дубликат.

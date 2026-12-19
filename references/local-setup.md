@@ -43,13 +43,12 @@ Check the [configuration example](../assets/codex-config.example.toml) against t
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 4
-default_subagent_model = "gpt-5.6-terra"
 default_subagent_reasoning_effort = "medium"
 ```
 
 Merge supported fields into the existing `[agents]` table. Preserve explicit user choices and avoid conflicting legacy `max_threads` values. The intent is to limit open child threads, excluding the main session. The [delegation protocol](delegation.md) sets additional rules for the entire tree and two levels of descendants. Verify nested launch support separately. Use only depth settings supported by the client.
 
-Keep the main session model. If asked for a starting point, consider Sol at medium effort, high for complex planning or Astra for tasks needing its capabilities, subject to availability. Verify the model in the client before choosing it or claiming a switch.
+Keep the main model. Use the runtime default for children unless the user and runtime permit a supported alternative.
 
 ## Connect project instructions
 

@@ -37,14 +37,14 @@ Match responsibilities to an existing role or specify them in the brief. The nam
 
 | Role | Assignment | Starting point |
 |---|---|---|
-| `project-researcher` | Focused search, extraction, classification | Luna for simple processing, Terra for substantive research |
-| `project-analyst` | Metrics, documents, causal hypotheses | Terra, medium |
-| `project-specialist` | SEO, marketing, architecture or another domain brief | Terra for routine work, Sol for ambiguous decisions |
-| `project-worker` | Implementation within assigned boundaries | Terra, medium, or Sol for complex dependencies |
-| `project-browser-operator` | Actions on a specific site or account | Sol, or Astra for complex visual interaction |
-| `project-reviewer` | Independent assessment of specific material risks | Terra, or Sol for complex logic |
+| `project-researcher` | Focused search, extraction, classification | Lightweight model for simple processing, Default model for substantive research |
+| `project-analyst` | Metrics, documents, causal hypotheses | Default model, medium |
+| `project-specialist` | SEO, marketing, architecture or another domain brief | Default model for routine work, Stronger reasoning for ambiguous decisions |
+| `project-worker` | Implementation within assigned boundaries | Default model, medium, or Stronger reasoning for complex dependencies |
+| `project-browser-operator` | Actions on a specific site or account | Stronger reasoning, or Vision-capable model for complex visual interaction |
+| `project-reviewer` | Independent assessment of specific material risks | Default model, or Stronger reasoning for complex logic |
 
-Use the corresponding IDs only where available and permitted: `gpt-5.6-luna`, `gpt-5.6-terra`, `gpt-5.6-sol`, `gpt-6-astra`. Keep the user's main-session model. Raise reasoning effort above medium only when deeper verification warrants it.
+Inspect runtime capabilities and permissions before selecting a model. Inherit the session default when no approved alternative is known. Keep the user's main-session model. Raise reasoning effort above medium only when deeper verification warrants it.
 
 Pass the model and effort explicitly where supported. The templates omit both so the launcher can choose. Respect existing pinned role settings. If the preferred model is unavailable, use a suitable permitted alternative and disclose material substitutions. Never claim an unconfirmed switch or exact usage without measurements.
 

@@ -4,6 +4,17 @@
 
 Split a Codex task into independent assignments, share a limit across subagents and verify the combined result. Small tasks stay with the main agent.
 
+## Shared installer
+
+[Choose one installation method](https://github.com/joewebkid/codex-skills). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install project-orchestrator --en
+npx github:joewebkid/codex-skills setup project-orchestrator --en
+```
+
+Coordinate work across agents. Run `setup project-orchestrator` for six optional roles.
+
 ## Installation
 
 With Git and Node.js (including npx) available, choose one scope. Check for an existing manual installation first to avoid duplicate skills.
